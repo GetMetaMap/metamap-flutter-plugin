@@ -56,7 +56,8 @@ class MetaMapFlutter {
 
   /// Handle messages from iOS/Android native layer
   static Future<void> _handler(MethodCall call) async {
-    final text = call.arguments as String;
+    // Android reports cancellation with a null payload.
+    final text = call.arguments as String? ?? "";
     final parts = text.trim().split(' ');
     final verificationId = parts.isNotEmpty ? parts[0] : "";
     final identityId = parts.length > 1 ? parts[1] : "";

@@ -2,7 +2,7 @@ import Flutter
 import UIKit
 import MetaMapSDK
 
-public class SwiftMetaMapPluginFlutterPlugin: NSObject, FlutterPlugin, MetaMapButtonResultDelegate {
+public class MatiPluginFlutterPlugin: NSObject, FlutterPlugin, MetaMapButtonResultDelegate {
 
     let channel: FlutterMethodChannel
 
@@ -12,7 +12,7 @@ public class SwiftMetaMapPluginFlutterPlugin: NSObject, FlutterPlugin, MetaMapBu
 
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "mati_flutter", binaryMessenger: registrar.messenger())
-        let instance = SwiftMetaMapPluginFlutterPlugin(channel)
+        let instance = MatiPluginFlutterPlugin(channel)
         registrar.addMethodCallDelegate(instance, channel: channel)
     }
 
